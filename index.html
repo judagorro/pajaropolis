@@ -816,7 +816,7 @@ document.body.append(btn,tip);
 if(standalone)btn.hidden=true;
 btn.onclick=async()=>{
   if(deferred){deferred.prompt();const c=await deferred.userChoice;deferred=null;if(c.outcome==='accepted')btn.hidden=true;return}
-  tip.textContent=ios?'Toca el botón Compartir de Safari y luego «Añadir a pantalla de inicio».':'En Chrome o Edge: abre el menú (⋮ o ⋯) y elige «Instalar Pajarópolis» o «Instalar página como app». En PC también sirve el icono de instalar de la barra de direcciones.';
+  tip.textContent=ios?'Toca el botón Compartir de Safari y luego «Añadir a pantalla de inicio».':'En Brave, Chrome o Edge: usa el icono de instalar de la barra de direcciones, o abre el menú (☰, ⋮ o ⋯) → «Guardar y compartir» o «Aplicaciones» → «Instalar página como app». Si ya está instalada, búscala en el menú Inicio de Windows.';
   tip.hidden=false;
 };
 addEventListener('appinstalled',()=>{btn.hidden=true;tip.hidden=true});
