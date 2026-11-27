@@ -3,7 +3,7 @@
   "short_name": "Pajarópolis",
   "description": "Juego de tablero con municipios del Tolima",
   "lang": "es",
-  "id": "./",
+  "id": "/pajaropolis/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
