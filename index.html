@@ -24,6 +24,7 @@
   --B:min(calc(100vh - 2*var(--rowH) - 40px),calc(100vw - 2*var(--side) - 64px),800px)}
 @supports (height:100dvh){:root{--B:min(calc(100dvh - 2*var(--rowH) - 40px),calc(100vw - 2*var(--side) - 64px),800px)}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:radial-gradient(ellipse at 50% 45%,#1a5446,var(--felt) 45%,var(--felt2)) fixed var(--felt2);color:var(--ivory);font:600 13px/1.35 var(--body);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px}
 button{font:800 13px var(--body);color:var(--ink);background:var(--ivory);border:1.5px solid #cbbd98;border-radius:999px;padding:7px 15px;cursor:pointer;touch-action:manipulation}
