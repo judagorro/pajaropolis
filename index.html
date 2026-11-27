@@ -803,15 +803,23 @@ start(load()||createGame());
 
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
-let deferred=null;
-const btn=document.createElement('button');btn.id='install-app';btn.textContent='Instalar app';btn.hidden=true;
-btn.style.cssText='position:fixed;right:12px;bottom:12px;z-index:50;font:800 13px system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid #e2b53e;background:#e2b53e;color:#2a1f05;box-shadow:0 4px 14px rgb(0 0 0/.4);cursor:pointer';
-document.body.appendChild(btn);
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.hidden=false});
-btn.onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;btn.hidden=true};
-addEventListener('appinstalled',()=>{btn.hidden=true});
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone){btn.hidden=false;btn.onclick=()=>{btn.textContent='Toca Compartir y luego «Añadir a pantalla de inicio»'}}
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+const btn=document.createElement('button');btn.id='install-app';btn.type='button';btn.textContent='Instalar app';
+btn.style.cssText='position:fixed;top:12px;right:12px;z-index:60;font:800 14px system-ui,sans-serif;padding:9px 16px;border-radius:999px;border:2px solid #fff3c4;background:#e2b53e;color:#2a1f05;box-shadow:0 6px 18px rgb(0 0 0/.45);cursor:pointer';
+const tip=document.createElement('div');tip.hidden=true;
+tip.style.cssText='position:fixed;top:58px;right:12px;z-index:60;max-width:300px;background:#fffaf0;color:#1d2622;border-radius:12px;padding:12px 14px;font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 10px 26px rgb(0 0 0/.45);cursor:pointer';
+tip.title='Toca para cerrar';tip.onclick=()=>{tip.hidden=true};
+document.body.append(btn,tip);
+if(standalone)btn.hidden=true;
+btn.onclick=async()=>{
+  if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;btn.hidden=true;return}
+  tip.textContent=ios?'Toca el botón Compartir de Safari y luego «Añadir a pantalla de inicio».':'En Chrome o Edge: abre el menú (⋮ o ⋯) y elige «Instalar Pajarópolis» o «Instalar página como app». En PC también sirve el icono de instalar de la barra de direcciones.';
+  tip.hidden=false;
+};
+addEventListener('appinstalled',()=>{btn.hidden=true;tip.hidden=true});
 </script>
 </body>
 </html>

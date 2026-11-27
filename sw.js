@@ -1,4 +1,4 @@
-const CACHE='pajaropolis-d2ed59a0';
+const CACHE='pajaropolis-78add6ff';
 const FILES=['./','index.html','manifest.webmanifest','pajaro-192.png','pajaro-512.png','pajaro-maskable.png','pajaro-apple.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('pajaropolis-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
